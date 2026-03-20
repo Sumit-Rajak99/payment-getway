@@ -1,0 +1,70 @@
+{% block title %}
+
+{% endblock title %}
+
+{% block css %}
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+{% endblock css %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="card shadow p-4">
+        <h3 class="mb-4 text-center">Product List</h3>
+
+        <table class="table table-bordered table-striped text-center">
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Description</th>
+                    <th>Color</th>
+                    <th>Quantity</th>
+                    <th>Price</th>
+                    <th>Category</th>
+                    <th>image</th>
+
+                    <th>action</th>
+
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for i in data %}
+                <tr>
+                    <td>{{ forloop.counter }}</td>
+                    <td>{{ i.name }}</td>
+                    <td>{{ i.description }}</td>
+                    <td>{{ i.color }}</td>
+                    <td>{{ i.quantity }}</td>
+                    <td>₹ {{ i.price }}</td>
+                    <td>{{ i.category }}</td>
+                    <td>
+                    {% if i.image %}
+                        <img src="{{ i.image.url }}" width="100">
+                    {% else %}
+                        No Image
+                    {% endif %}
+                    </td>
+
+                    <td><a href="{% url 'cart' pk=i.id %}"><button>add to cart</button></a></td>
+
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="7">No products available</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+ <div class="text-center mt-4">
+  <a href="{% url 'show_all_cart' %}" class="btn btn-primary px-4">
+    Show All Cart
+  </a>
+</div>
+{% endblock content %}
+
+{% block js %}
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+{% endblock js %}
